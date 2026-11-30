@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OneDev - Registrer avvik</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>OneDev</h1>
+      </header>
+
+      <main>
+        <h2>Registrer avvik</h2>
+
+        <form id="incidentForm">
+          <label for="description">Beskrivelse av avvik</label>
+
+          <textarea
+            id="description"
+            placeholder="Beskriv hva som har skjedd..."
+            required
+          ></textarea>
+
+          <h3>Legg til bilder</h3>
+
+          <div class="image-buttons">
+            <button type="button" id="cameraButton">📷 Ta bilde</button>
+
+            <button type="button" id="galleryButton">🖼️ Galleri</button>
+          </div>
+
+          <!-- Camera input -->
+          <input
+            type="file"
+            id="cameraInput"
+            accept="image/*"
+            capture="environment"
+            hidden
+          />
+
+          <!-- Gallery input -->
+          <input
+            type="file"
+            id="galleryInput"
+            accept="image/*"
+            multiple
+            hidden
+          />
+
+          <h3>Vedlagte bilder</h3>
+
+          <p id="emptyMessage">Ingen bilder lagt til</p>
+
+          <div id="imagePreview"></div>
+
+          <button type="submit" class="submit-button">Send inn avvik</button>
+
+          <p id="statusMessage" role="status"></p>
+        </form>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
