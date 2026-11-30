@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OneDev - Language Switch</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>OneDev</h1>
+      </header>
+
+      <main>
+        <h2 data-i18n="settings">Innstillinger</h2>
+
+        <div class="language-section">
+          <label for="language" data-i18n="selectLanguage"> Velg språk </label>
+
+          <select id="language">
+            <option value="no">Norsk</option>
+            <option value="en">English</option>
+            <option value="pl">Polski</option>
+            <option value="es">Español</option>
+          </select>
+        </div>
+
+        <nav class="menu">
+          <button data-i18n="home">Hjem</button>
+          <button data-i18n="tasks">Dagens oppgaver</button>
+          <button data-i18n="report">Registrer avvik</button>
+          <button data-i18n="profile">Min profil</button>
+          <button data-i18n="logout">Logg ut</button>
+        </nav>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
