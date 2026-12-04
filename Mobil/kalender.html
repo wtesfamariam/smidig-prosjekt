@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OneDev - Kalender</title>
+    <link rel="stylesheet" href="kalender.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>OneDev</h1>
+      </header>
+
+      <main>
+        <h2>Kalender</h2>
+
+        <div class="calendar-header">
+          <button id="prevMonth" aria-label="Forrige måned">&#10094;</button>
+          <h3 id="monthYear"></h3>
+          <button id="nextMonth" aria-label="Neste måned">&#10095;</button>
+        </div>
+
+        <div class="weekdays">
+          <span>Man</span>
+          <span>Tir</span>
+          <span>Ons</span>
+          <span>Tor</span>
+          <span>Fre</span>
+          <span>Lør</span>
+          <span>Søn</span>
+        </div>
+
+        <div id="calendarDays"></div>
+
+        <button id="todayButton">Gå til i dag</button>
+
+        <section class="tasks">
+          <h3 id="selectedDate"></h3>
+          <div id="taskList"></div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav">
+        <a href="index.html">🏠 Hjem</a>
+        <a href="kalender.html" class="active">📅 Kalender</a>
+        <a href="avvik.html">⚠️ Avvik</a>
+        <a href="profil.html">👤 Profil</a>
+      </nav>
+    </div>
+
+    <script src="kalender.js"></script>
+  </body>
+</html>
