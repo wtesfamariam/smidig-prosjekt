@@ -7,11 +7,31 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   attribution: "© OpenStreetMap",
 }).addTo(kart);
 
+// Spør Kartverket om koordinatene til en adresse
+async function finnKoordinater(adresse, postnummer) {
+  const url =
+    "https://ws.geonorge.no/adresser/v1/sok?sok=" +
+    encodeURIComponent(adresse) +
+    "&postnummer=" +
+    postnummer +
+    "&treffPerSide=1";
+  const svar = await fetch(url);
+  const data = await svar.json();
+  console.log(data); // ← ny linje: viser hele svaret fra Geonorge
+
+  const punkt = data.adresser[0].representasjonspunkt;
+  return [punkt.lat, punkt.lon];
+}
+
+// Test: skriv koordinatene i konsollen
+finnKoordinater("Ladeveien 8A", "7066").then(function (koordinater) {
+  console.log(koordinater);
+});
+
 // x og y er plassering i prosent på det lokale illustrasjonskartet.
 const arbeidssteder = [
-  { navn: "Ila skole", adresse: "Skolegata 4", x: 17, y: 44 },
-  { navn: "Elgeseter", adresse: "Elgeseter gate 12", x: 49, y: 69 },
-  { navn: "Lade næringspark", adresse: "Ladeveien 8", x: 77, y: 29 },
+  { navn: "Elgeseter", adresse: "Elgeseter gate 11", postnummer: "7030" },
+  { navn: "Lade næringspark", adresse: "Ladeveien 8A", postnummer: "7066" },
 ];
 
 function startKart(rot, steder, startindeks = 0) {
