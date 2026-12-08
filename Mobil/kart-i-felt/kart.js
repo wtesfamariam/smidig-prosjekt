@@ -23,11 +23,6 @@ async function finnKoordinater(adresse, postnummer) {
   return [punkt.lat, punkt.lon];
 }
 
-// Test: skriv koordinatene i konsollen
-finnKoordinater("Ladeveien 8A", "7066").then(function (koordinater) {
-  console.log(koordinater);
-});
-
 // x og y er plassering i prosent på det lokale illustrasjonskartet.
 const arbeidssteder = [
   { navn: "Elgeseter", adresse: "Elgeseter gate 11", postnummer: "7030" },
@@ -56,9 +51,10 @@ function startKart(rot, steder, startindeks = 0) {
       for (const knapp of par)
         knapp.setAttribute("aria-pressed", String(i === indeks));
     }
-    // Flytt kart og nåler samlet, med kort utslag så nabostedene forblir synlige.
-    lag.style.left = (50 - sted.x) * 0.24 + "%";
-    lag.style.top = (50 - sted.y) * 0.24 + "%";
+    // Flytt kartet til arbeidsstedet
+    if (sted.koordinater) {
+      kart.setView(sted.koordinater, 16);
+    }
   }
 
   steder.forEach((sted, indeks) => {
@@ -109,3 +105,14 @@ function startKart(rot, steder, startindeks = 0) {
 }
 
 startKart(document.querySelector(".feltkart"), arbeidssteder, 1);
+
+// Setter en nål på kartet for hvert arbeidssted
+async function settNaler() {
+  for (const sted of arbeidssteder) {
+    const koordinater = await finnKoordinater(sted.adresse, sted.postnummer);
+    sted.koordinater = koordinater;
+    L.marker(koordinater).addTo(kart).bindPopup(sted.navn);
+  }
+}
+
+settNaler();
