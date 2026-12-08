@@ -54,7 +54,6 @@
   border-radius: 20px;
 }
 
-/* Kartmodul. Vertselementet bestemmer tilgjengelig høyde. */
 .feltkart {
   --petrol: #00695f;
   flex: 1;
@@ -108,54 +107,6 @@
   overflow: hidden;
   background: #e6eae4;
 }
-.kartflate > small {
-  position: absolute;
-  right: 5px;
-  bottom: 4px;
-  padding: 1px 4px;
-  background: #ffffffdc;
-  color: #526562;
-  font-size: 10px;
-  pointer-events: none;
-}
-.kartlag {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  transition:
-    left 0.25s,
-    top 0.25s;
-  isolation: isolate;
-}
-.kartlag::before {
-  content: "";
-  position: absolute;
-  inset: -12%;
-  background: url("trondheim.svg") center / 100% 100% no-repeat;
-  z-index: -1;
-}
-.kartnal {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 2px;
-  min-height: 48px;
-  min-width: 48px;
-  padding: 3px;
-  border: 0;
-  background: transparent;
-}
-.kartnal span {
-  max-width: 104px;
-  padding: 2px 5px;
-  border-radius: 5px;
-  background: #fffffff2;
-  font-size: 12px;
-  line-height: 1.15;
-  font-weight: 650;
-}
 .nal {
   position: relative;
   display: inline-block;
@@ -181,19 +132,6 @@
 [aria-pressed="true"] > .nal {
   background: var(--petrol);
   border-color: #00554d;
-}
-.kartnal[aria-pressed="true"] {
-  z-index: 1;
-  gap: 6px;
-}
-.kartnal[aria-pressed="true"] .nal {
-  width: 29px;
-  height: 29px;
-}
-.kartnal[aria-pressed="true"] span {
-  color: #00594f;
-  font-size: 15px;
-  font-weight: 750;
 }
 .adressepanel {
   position: relative;
@@ -275,13 +213,8 @@
   border-radius: 8px;
   background: #def2ed;
 }
-@media (prefers-reduced-motion: reduce) {
-  .kartlag {
-    transition: none;
-  }
-}
 
-/*Ekte kartet*/
+/* Ekte kart */
 .kartflate {
   isolation: isolate;
 }
