@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Logg inn</title>
   <link rel="stylesheet" href="style.css">
+  <script type="module" src="face-id.js"></script>
 </head>
 <body class="logg-inn-side">
   <main class="logg-inn">
@@ -42,9 +43,11 @@
 
       <div class="eller"><span>eller</span></div>
 
-      <button type="button" class="knapp-kant" onclick="location.href='i-dag.html'">
+      <button type="button" class="knapp-kant" id="face-id">
         Logg inn med Face ID
       </button>
+
+      <p id="face-id-melding" hidden></p>
     </form>
 
     <p class="tilgang">Trenger du tilgang? Kontakt administrator.</p>
