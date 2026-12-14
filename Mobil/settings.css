@@ -1,0 +1,221 @@
+/* Felles farger for Byggflyt */
+
+:root {
+  --app-bakgrunn: #f4f6f6;
+  --app-kort: #ffffff;
+  --app-tekst: #16262a;
+  --app-undertekst: #66767b;
+  --app-kant: #e2e7e8;
+  --app-aktiv: #0b7a75;
+}
+
+/* Global mørkemodus */
+
+html.dark {
+  color-scheme: dark;
+
+  --app-bakgrunn: #121212;
+  --app-kort: #242424;
+  --app-tekst: #f1f1f1;
+  --app-undertekst: #b5b5b5;
+  --app-kant: #404040;
+  --app-aktiv: #81d8cc;
+  --tekst: #f1f1f1;
+
+  background: #121212;
+}
+
+html.dark body {
+  background-color: var(--app-bakgrunn);
+  color: var(--app-tekst);
+}
+
+/* Overskrifter */
+
+html.dark h1,
+html.dark h2,
+html.dark h3 {
+  color: var(--app-tekst);
+}
+
+/* Navigasjonsmeny */
+
+html.dark .bunn,
+html.dark .meny {
+  background-color: var(--app-kort);
+  border-color: var(--app-kant);
+}
+
+html.dark .meny a {
+  color: var(--app-undertekst);
+}
+
+html.dark .meny .aktiv {
+  color: var(--app-aktiv);
+}
+
+html.dark .meny .aktiv .ikon {
+  background-color: #16443f;
+  color: var(--app-aktiv);
+}
+
+/* Hovedinnhold */
+
+html.dark .book-side,
+html.dark .book-topp,
+html.dark .book-innhold {
+  background-color: var(--app-bakgrunn);
+  color: var(--app-tekst);
+}
+
+/* Tekstfelt */
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: var(--app-kort);
+  color: var(--app-tekst);
+  border-color: var(--app-kant);
+}
+
+/* Innloggingsside */
+
+html.dark .logg-inn-side {
+  background-color: #121212;
+  color: #f1f1f1;
+}
+
+html.dark .knapp-hvit {
+  background-color: #16443f;
+  color: #81d8cc;
+}
+
+html.dark .knapp-kant {
+  border-color: #81d8cc;
+  color: #81d8cc;
+}
+
+html.dark .feilmelding {
+  background-color: #452323;
+  color: #ff9999;
+}
+
+/* Kort, menyer og popup-vinduer */
+
+html.dark .statistikk-kort,
+html.dark .oppdrag-kort,
+html.dark .ikon-knapp,
+html.dark .popup,
+html.dark .kunde-kort,
+html.dark .velger,
+html.dark .notat,
+html.dark .ark,
+html.dark .kunde-valg,
+html.dark .melding,
+html.dark .adressepanel,
+html.dark .adresserad,
+html.dark .telefon,
+html.dark .feltkart,
+html.dark .demomeny {
+  background-color: var(--app-kort);
+  color: var(--app-tekst);
+  border-color: var(--app-kant);
+}
+
+/* Undertekster og informasjon */
+
+html.dark .hilsen p,
+html.dark .statistikk-kort p,
+html.dark .tidspunkt,
+html.dark .adresse,
+html.dark .varsel p,
+html.dark .ring-popup p,
+html.dark .liten-tittel,
+html.dark .kunde-adresse,
+html.dark .adressekort small,
+html.dark .adressekort p,
+html.dark .adresserad small,
+html.dark .feltkart header p,
+html.dark .demomeny button,
+html.dark .mikrofon-hint {
+  color: var(--app-undertekst);
+}
+
+/* Knapper og status */
+
+html.dark .handling-knapp,
+html.dark .status,
+html.dark .planlagt .status,
+html.dark .avbryt-knapp,
+html.dark .oppsummering,
+html.dark .knapp-avbryt,
+html.dark .telefon-ikon,
+html.dark .melding.ulest,
+html.dark .adresserad[aria-pressed="true"] {
+  background-color: #343e3e;
+  color: var(--app-tekst);
+  border-color: var(--app-kant);
+}
+
+/* Avvik og bildeopplasting */
+
+html.dark .valg button:not(.aktiv),
+html.dark #bilde-knapp {
+  background-color: var(--app-kort);
+  color: var(--app-tekst);
+  border-color: var(--app-kant);
+}
+
+/* Kart */
+
+html.dark .feltkart header,
+html.dark .adressepanel .adresseliste-knapp[aria-expanded="true"] {
+  background-color: var(--app-bakgrunn);
+  color: var(--app-tekst);
+}
+
+html.dark .vis-kart,
+html.dark .fullfort h2,
+html.dark .notat-knapp,
+html.dark .knapp-ny-kunde,
+html.dark .fra,
+html.dark .demomeny [aria-current] {
+  color: var(--app-aktiv);
+}
+
+html.dark .demomeny [aria-current] svg {
+  background-color: #16443f;
+}
+
+html.dark .demomeny {
+  border-color: var(--app-kant);
+}
+
+/* Gjør kartet mørkere i mørkemodus */
+
+html.dark .leaflet-tile-pane {
+  filter: brightness(0.72) saturate(0.75);
+}
+
+/* Feilmeldinger */
+
+html.dark .oppsummering.feil {
+  background-color: #452323;
+  color: #ff9999;
+}
+
+/* Skjulte elementer */
+
+[hidden] {
+  display: none !important;
+}
+
+/* Kartets navigasjon */
+
+.adresseliste-knapp span[data-tekst] {
+  display: inline;
+}
+
+.demomeny button {
+  cursor: pointer;
+}

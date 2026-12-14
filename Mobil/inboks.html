@@ -1,163 +1,393 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="no">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Innboks</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="book-jobb.css">
-  <link rel="stylesheet" href="innboks.css">
-</head>
-<body class="book-side">
+  <head>
+    <meta charset="utf-8" />
 
-  <header class="book-topp">
-    <h1>Innboks</h1>
-  </header>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
 
-  <main class="book-innhold">
-    <section id="liste">
-      <p class="liten-tittel" id="antall">Nye</p>
-      <div class="meldinger" id="meldinger"></div>
-      <p id="tom" hidden>Ingen flere meldinger.</p>
-    </section>
+    <title data-tekst="ui85">Innboks</title>
 
-    <section id="detalj" hidden>
-      <p class="fra" id="detalj-fra"></p>
-      <p class="emne" id="detalj-tittel"></p>
-      <p id="detalj-tekst"></p>
-      <button type="button" class="knapp-book" id="ferdig">Ferdig</button>
-      <button type="button" class="knapp-avbryt" id="tilbake">Tilbake</button>
-    </section>
-  </main>
+    <!-- Eksisterende design -->
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="book-jobb.css" />
+    <link rel="stylesheet" href="inboks.css" />
 
-  <div class="bunn">
-    <nav class="meny">
-      <a href="i-dag.html">
-        <span class="ikon">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="4" y="5" width="16" height="16" rx="2"/>
-            <path d="M16 3v4M8 3v4M4 11h16M8 15h2v2H8z"/>
-          </svg>
-        </span>
-        I dag
-      </a>
-      <a href="kart.html">
-        <span class="ikon">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/>
-            <path d="M9 4v13M15 7v13"/>
-          </svg>
-        </span>
-        Kart
-      </a>
-      <a href="avvik.html">
-        <span class="ikon">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 4L2.5 20h19z"/>
-            <path d="M12 10v4M12 17v.01"/>
-          </svg>
-        </span>
-        Avvik
-      </a>
-      <a href="innboks.html" class="aktiv">
-        <span class="ikon">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="14" rx="2"/>
-            <path d="M3 7l9 6 9-6"/>
-          </svg>
-        </span>
-        Innboks
-      </a>
-      <a href="profil.html">
-        <span class="ikon">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="8" r="4"/>
-            <path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/>
-          </svg>
-        </span>
-        Profil
-      </a>
-    </nav>
-  </div>
+    <!-- Globale innstillinger -->
+    <link rel="stylesheet" href="settings.css" />
+    <script src="settings.js"></script>
+  </head>
 
-  <script>
-    var meldinger = [
-      {
-        fra: 'Sjefen',
-        tittel: 'Sjekk bygg A',
-        tekst: 'Sjekk badet i bygg A før klokka 14. Si ifra når det er gjort.'
-      },
-      {
-        fra: 'Oppgave',
-        tittel: 'Ikke strammet',
-        tekst: 'Listene i gangen er ikke strammet. Fest dem i dag.'
-      },
-      {
-        fra: 'Oppgave',
-        tittel: 'Mangler deler',
-        tekst: 'Det mangler deler på kjøkkenet i bygg A. Bestill dem før du drar.'
+  <body class="book-side">
+    <header class="book-topp">
+      <h1 data-tekst="ui85">Innboks</h1>
+    </header>
+
+    <main class="book-innhold">
+      <!-- Meldingsliste -->
+      <section id="liste">
+        <p class="liten-tittel" id="antall">Nye</p>
+
+        <div class="meldinger" id="meldinger"></div>
+
+        <p id="tom" data-tekst="ui87" hidden>Ingen flere meldinger.</p>
+      </section>
+
+      <!-- Åpnet melding -->
+      <section id="detalj" hidden>
+        <p class="fra" id="detalj-fra"></p>
+
+        <p class="emne" id="detalj-tittel"></p>
+
+        <p id="detalj-tekst"></p>
+
+        <button class="knapp-book" id="ferdig" type="button" data-tekst="ui88">
+          Ferdig
+        </button>
+
+        <button
+          class="knapp-avbryt"
+          id="tilbake"
+          type="button"
+          data-tekst="ui43"
+        >
+          Tilbake
+        </button>
+      </section>
+    </main>
+
+    <!-- Navigasjonsmeny -->
+    <div class="bunn">
+      <nav class="meny">
+        <!-- I dag -->
+        <a href="i-dag.html">
+          <span class="ikon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="5" width="16" height="16" rx="2"></rect>
+
+              <path d="M16 3v4M8 3v4M4 11h16M8 15h2v2H8z"></path>
+            </svg>
+          </span>
+
+          <span data-tekst="ui0">I dag</span>
+        </a>
+
+        <!-- Kart -->
+        <a href="kart-i-felt/index.html">
+          <span class="ikon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"></path>
+
+              <path d="M9 4v13M15 7v13"></path>
+            </svg>
+          </span>
+
+          <span data-tekst="ui1">Kart</span>
+        </a>
+
+        <!-- Avvik -->
+        <a href="avvik.html">
+          <span class="ikon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 4L2.5 20h19z"></path>
+
+              <path d="M12 10v4M12 17v.01"></path>
+            </svg>
+          </span>
+
+          <span data-tekst="ui2">Avvik</span>
+        </a>
+
+        <!-- Innboks -->
+        <a href="inboks.html" class="aktiv" aria-current="page">
+          <span class="ikon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+
+              <path d="M3 7l9 6 9-6"></path>
+            </svg>
+          </span>
+
+          <span data-tekst="ui85">Innboks</span>
+        </a>
+
+        <!-- Profil -->
+        <a href="profil.html">
+          <span class="ikon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="4"></circle>
+
+              <path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"></path>
+            </svg>
+          </span>
+
+          <span data-tekst="ui3">Profil</span>
+        </a>
+      </nav>
+    </div>
+
+    <script>
+      // =========================
+      // MELDINGER OG OVERSETTELSER
+      // =========================
+
+      const meldinger = [
+        // Melding 1
+        {
+          ulest: true,
+          gjort: false,
+
+          no: {
+            fra: "Sjefen",
+            tittel: "Sjekk bygg A",
+            tekst:
+              "Sjekk badet i bygg A før klokka 14. Si ifra når det er gjort.",
+          },
+
+          en: {
+            fra: "Manager",
+            tittel: "Check building A",
+            tekst:
+              "Check the bathroom in building A before 14:00. Let me know when it is done.",
+          },
+
+          pl: {
+            fra: "Kierownik",
+            tittel: "Sprawdź budynek A",
+            tekst:
+              "Sprawdź łazienkę w budynku A przed godziną 14:00. Daj znać, kiedy skończysz.",
+          },
+
+          es: {
+            fra: "Jefe",
+            tittel: "Revisa el edificio A",
+            tekst:
+              "Revisa el baño del edificio A antes de las 14:00. Avísame cuando hayas terminado.",
+          },
+        },
+
+        // Melding 2
+        {
+          ulest: true,
+          gjort: false,
+
+          no: {
+            fra: "Oppgave",
+            tittel: "Ikke strammet",
+            tekst: "Listene i gangen er ikke strammet. Fest dem i dag.",
+          },
+
+          en: {
+            fra: "Task",
+            tittel: "Loose trim",
+            tekst: "The trim in the hallway is not secured. Fix it today.",
+          },
+
+          pl: {
+            fra: "Zadanie",
+            tittel: "Luźne listwy",
+            tekst:
+              "Listwy na korytarzu nie są zamocowane. Przymocuj je dzisiaj.",
+          },
+
+          es: {
+            fra: "Tarea",
+            tittel: "Molduras sueltas",
+            tekst: "Las molduras del pasillo no están fijadas. Arréglalas hoy.",
+          },
+        },
+
+        // Melding 3
+        {
+          ulest: true,
+          gjort: false,
+
+          no: {
+            fra: "Oppgave",
+            tittel: "Mangler deler",
+            tekst:
+              "Det mangler deler på kjøkkenet i bygg A. Bestill dem før du drar.",
+          },
+
+          en: {
+            fra: "Task",
+            tittel: "Missing parts",
+            tekst:
+              "Parts are missing in the kitchen of building A. Order them before you leave.",
+          },
+
+          pl: {
+            fra: "Zadanie",
+            tittel: "Brakujące części",
+            tekst:
+              "Brakuje części w kuchni budynku A. Zamów je przed wyjściem.",
+          },
+
+          es: {
+            fra: "Tarea",
+            tittel: "Faltan piezas",
+            tekst:
+              "Faltan piezas en la cocina del edificio A. Pídelas antes de irte.",
+          },
+        },
+      ];
+
+      // Holder oversikt over valgt melding
+      let valgt = -1;
+
+      // =========================
+      // HENT MELDING PÅ VALGT SPRÅK
+      // =========================
+
+      function hentMelding(melding) {
+        const sprak = hentAppSprak();
+
+        return melding[sprak] || melding.no;
       }
-    ];
 
-    var valgt = -1;
+      // =========================
+      // VIS MELDINGSLISTEN
+      // =========================
 
-    function tegn() {
-      var liste = document.getElementById('meldinger');
-      var igjen = meldinger.filter(function (m) { return !m.gjort; });
-      liste.innerHTML = '';
+      function tegn() {
+        const liste = document.getElementById("meldinger");
 
-      document.getElementById('antall').textContent = igjen.length
-        ? igjen.length + ' nye'
-        : 'Ingen nye';
-      document.getElementById('tom').hidden = igjen.length > 0;
+        const igjen = meldinger.filter((melding) => !melding.gjort);
 
-      meldinger.forEach(function (m, i) {
-        if (m.gjort) return;
+        liste.innerHTML = "";
 
-        var knapp = document.createElement('button');
-        knapp.type = 'button';
-        knapp.className = 'melding' + (m.ulest === false ? '' : ' ulest');
+        // Viser antall gjenstående meldinger
+        document.getElementById("antall").textContent = igjen.length
+          ? igjen.length + appTekst("ui90")
+          : appTekst("ui89");
 
-        var fra = document.createElement('span');
-        fra.className = 'fra';
-        fra.textContent = m.fra;
+        // Viser melding hvis innboksen er tom
+        document.getElementById("tom").hidden = igjen.length > 0;
 
-        var emne = document.createElement('span');
-        emne.className = 'emne';
-        emne.textContent = m.tittel;
+        // Lager en knapp for hver melding
+        meldinger.forEach(function (melding, indeks) {
+          if (melding.gjort) {
+            return;
+          }
 
-        knapp.appendChild(fra);
-        knapp.appendChild(emne);
-        knapp.addEventListener('click', function () { apne(i); });
-        liste.appendChild(knapp);
+          const oversatt = hentMelding(melding);
+
+          const knapp = document.createElement("button");
+
+          knapp.type = "button";
+
+          knapp.className = "melding" + (melding.ulest ? " ulest" : "");
+
+          // Avsender
+          const fra = document.createElement("span");
+
+          fra.className = "fra";
+
+          fra.textContent = oversatt.fra;
+
+          // Meldingstittel
+          const emne = document.createElement("span");
+
+          emne.className = "emne";
+
+          emne.textContent = oversatt.tittel;
+
+          knapp.appendChild(fra);
+
+          knapp.appendChild(emne);
+
+          // Åpner meldingen
+          knapp.addEventListener("click", function () {
+            apne(indeks);
+          });
+
+          liste.appendChild(knapp);
+        });
+      }
+
+      // =========================
+      // ÅPNE MELDING
+      // =========================
+
+      function apne(indeks) {
+        valgt = indeks;
+
+        meldinger[indeks].ulest = false;
+
+        document.getElementById("liste").hidden = true;
+
+        document.getElementById("detalj").hidden = false;
+
+        visDetaljer();
+      }
+
+      // Viser meldingen på valgt språk
+      function visDetaljer() {
+        if (valgt < 0) {
+          return;
+        }
+
+        const melding = hentMelding(meldinger[valgt]);
+
+        document.getElementById("detalj-fra").textContent = melding.fra;
+
+        document.getElementById("detalj-tittel").textContent = melding.tittel;
+
+        document.getElementById("detalj-tekst").textContent = melding.tekst;
+      }
+
+      // =========================
+      // TILBAKE TIL INNBOKS
+      // =========================
+
+      function tilbakeTilListe() {
+        document.getElementById("detalj").hidden = true;
+
+        document.getElementById("liste").hidden = false;
+
+        valgt = -1;
+
+        tegn();
+      }
+
+      document.getElementById("tilbake").addEventListener("click", function () {
+        tilbakeTilListe();
       });
-    }
 
-    function apne(i) {
-      valgt = i;
-      meldinger[i].ulest = false;
-      document.getElementById('liste').hidden = true;
-      document.getElementById('detalj').hidden = false;
-      document.getElementById('detalj-fra').textContent = meldinger[i].fra;
-      document.getElementById('detalj-tittel').textContent = meldinger[i].tittel;
-      document.getElementById('detalj-tekst').textContent = meldinger[i].tekst;
-    }
+      // =========================
+      // MARKER SOM FERDIG
+      // =========================
 
-    document.getElementById('tilbake').addEventListener('click', function () {
-      document.getElementById('detalj').hidden = true;
-      document.getElementById('liste').hidden = false;
-      tegn();
-    });
+      document.getElementById("ferdig").addEventListener("click", function () {
+        if (valgt > -1) {
+          meldinger[valgt].gjort = true;
+        }
 
-    document.getElementById('ferdig').addEventListener('click', function () {
-      if (valgt > -1) meldinger[valgt].gjort = true;
-      document.getElementById('detalj').hidden = true;
-      document.getElementById('liste').hidden = false;
-      tegn();
-    });
+        tilbakeTilListe();
+      });
 
-    tegn();
-  </script>
+      // =========================
+      // GLOBALE INNSTILLINGER
+      // =========================
 
-</body>
+      function oppdaterInnboks() {
+        lastAppInnstillinger();
+
+        tegn();
+
+        visDetaljer();
+      }
+
+      // Oppdaterer ved navigasjon
+      window.addEventListener("pageshow", oppdaterInnboks);
+
+      // Oppdaterer ved språkbytte
+      window.addEventListener("storage", oppdaterInnboks);
+
+      // Starter innboksen
+      oppdaterInnboks();
+    </script>
+  </body>
 </html>

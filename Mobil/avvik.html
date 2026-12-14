@@ -1,225 +1,460 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="no">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Avvik</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="book-jobb.css">
-  <link rel="stylesheet" href="avvik.css">
-</head>
-<body class="book-side">
+  <head>
+    <meta charset="utf-8" />
 
-  <header class="book-topp">
-    <h1>Meld avvik</h1>
-  </header>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
 
-  <main class="book-innhold">
-    <section class="sted">
-      <p class="kunde-navn">Bygg A</p>
-      <p class="kunde-adresse">Boligområdet Wola – trinn II</p>
-      <p id="valgt" class="kunde-adresse"></p>
-    </section>
+    <title data-tekst="ui2">Avvik</title>
 
-    <div class="kciuk">
-      <section id="steg-type">
-        <p class="liten-tittel">Hva er galt?</p>
-        <div class="valg" id="type-valg">
-            <button type="button">Skade</button>
-            <button type="button">Mangler</button>
-            <button type="button">Ikke stemmer</button>
+    <!-- Eksisterende design -->
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="book-jobb.css" />
+    <link rel="stylesheet" href="avvik.css" />
+
+    <!-- Globale innstillinger -->
+    <link rel="stylesheet" href="settings.css" />
+    <script src="settings.js"></script>
+  </head>
+
+  <body class="book-side">
+    <header class="book-topp">
+      <h1 data-tekst="ui32">Meld avvik</h1>
+    </header>
+
+    <main class="book-innhold">
+      <!-- Arbeidssted -->
+      <section class="sted">
+        <p class="kunde-navn">Bygg A</p>
+
+        <p class="kunde-adresse">Boligområdet Wola – trinn II</p>
+
+        <p class="kunde-adresse" id="valgt"></p>
+      </section>
+
+      <div class="kciuk">
+        <!-- Steg 1: Velg avvikstype -->
+        <section id="steg-type">
+          <p class="liten-tittel" data-tekst="ui33">Hva er galt?</p>
+
+          <div class="valg" id="type-valg">
+            <button type="button" data-tekst="ui34">Skade</button>
+
+            <button type="button" data-tekst="ui35">Mangler</button>
+
+            <button type="button" data-tekst="ui36">Ikke stemmer</button>
           </div>
-      </section>
+        </section>
 
-      <section id="steg-prioritet" hidden>
-        <p class="liten-tittel">Hvor viktig?</p>
-        <div class="valg valg-tre" id="prioritet-valg">
-          <button type="button">Lav</button>
-          <button type="button" class="aktiv">Normal</button>
-          <button type="button">Haster</button>
-        </div>
-      </section>
+        <!-- Steg 2: Velg prioritet -->
+        <section id="steg-prioritet" hidden>
+          <p class="liten-tittel" data-tekst="ui37">Hvor viktig?</p>
 
-      <section id="steg-send" hidden>
-        <button type="button" id="bilde-knapp">Legg til bilder</button>
-        <input type="file" id="bilder" accept="image/*" hidden>
-        <button type="button" class="notat-knapp">+ Mer</button>
+          <div class="valg valg-tre" id="prioritet-valg">
+            <button type="button" data-tekst="ui38">Lav</button>
 
-        <!-- NYTT: beskjedfelt med mikrofon -->
-        <div id="notat-boks" class="notat-boks" hidden>
-          <textarea id="notat" class="notat" placeholder="Skriv eller trykk på mikrofonen …"></textarea>
-          <button type="button" id="mikrofon" class="mikrofon-rund" aria-label="Snakk inn beskjed">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="9" y="3" width="6" height="11" rx="3"/>
-              <path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>
-            </svg>
+            <button type="button" class="aktiv" data-tekst="ui39">
+              Normal
+            </button>
+
+            <button type="button" data-tekst="ui40">Haster</button>
+          </div>
+        </section>
+
+        <!-- Steg 3: Bilder, notat og innsending -->
+        <section id="steg-send" hidden>
+          <button id="bilde-knapp" type="button" data-tekst="ui41">
+            Legg til bilder
           </button>
-          <p id="mikrofon-tekst" class="mikrofon-hint"></p>
-        </div>
 
-        <p id="status" class="oppsummering" hidden></p>
-      </section>
+          <input id="bilder" type="file" accept="image/*" hidden />
+
+          <button class="notat-knapp" type="button" data-tekst="ui42">
+            + Mer
+          </button>
+
+          <!-- Notatfelt med mikrofon -->
+          <div class="notat-boks" id="notat-boks" hidden>
+            <textarea
+              class="notat"
+              id="notat"
+              placeholder="Skriv eller trykk på mikrofonen …"
+              data-placeholder="ui45"
+            ></textarea>
+
+            <button
+              class="mikrofon-rund"
+              id="mikrofon"
+              type="button"
+              aria-label="Snakk inn beskjed"
+              data-aria="ui46"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+
+                <path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path>
+              </svg>
+            </button>
+
+            <p class="mikrofon-hint" id="mikrofon-tekst"></p>
+          </div>
+
+          <p class="oppsummering" id="status" hidden></p>
+        </section>
+      </div>
+    </main>
+
+    <!-- Nederste knapper -->
+    <div class="bunn">
+      <div class="en-knapp">
+        <button
+          class="knapp-avbryt"
+          id="tilbake"
+          type="button"
+          data-tekst="ui43"
+          hidden
+        >
+          Tilbake
+        </button>
+
+        <button
+          class="knapp-book"
+          id="send"
+          type="button"
+          data-tekst="ui44"
+          hidden
+        >
+          Send inn avvik
+        </button>
+      </div>
+
+      <!-- Navigasjonsmeny -->
+      <nav class="meny">
+        <!-- I dag -->
+        <a href="i-dag.html">
+          <span class="ikon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="5" width="16" height="16" rx="2"></rect>
+
+              <path d="M16 3v4M8 3v4M4 11h16M8 15h2v2H8z"></path>
+            </svg>
+          </span>
+
+          <span data-tekst="ui0">I dag</span>
+        </a>
+
+        <!-- Kart -->
+        <a href="kart-i-felt/index.html">
+          <span class="ikon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"></path>
+
+              <path d="M9 4v13M15 7v13"></path>
+            </svg>
+          </span>
+
+          <span data-tekst="ui1">Kart</span>
+        </a>
+
+        <!-- Avvik -->
+        <a href="avvik.html" class="aktiv" aria-current="page">
+          <span class="ikon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 4L2.5 20h19z"></path>
+
+              <path d="M12 10v4M12 17v.01"></path>
+            </svg>
+          </span>
+
+          <span data-tekst="ui2">Avvik</span>
+        </a>
+
+        <!-- Profil -->
+        <a href="profil.html">
+          <span class="ikon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="4"></circle>
+
+              <path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"></path>
+            </svg>
+          </span>
+
+          <span data-tekst="ui3">Profil</span>
+        </a>
+      </nav>
     </div>
-  </main>
 
-  <div class="bunn">
-    <div class="en-knapp">
-      <button type="button" class="knapp-avbryt" id="tilbake" hidden>Tilbake</button>
-      <button type="button" class="knapp-book" id="send" hidden>Send inn avvik</button>
-    </div>
+    <script>
+      // =========================
+      // AVVIK OG PRIORITET
+      // =========================
 
-    <nav class="meny">
-      <a href="i-dag.html">
-        <span class="ikon">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="4" y="5" width="16" height="16" rx="2"/>
-            <path d="M16 3v4M8 3v4M4 11h16M8 15h2v2H8z"/>
-          </svg>
-        </span>
-        I dag
-      </a>
-      <a href="kart.html">
-        <span class="ikon">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/>
-            <path d="M9 4v13M15 7v13"/>
-          </svg>
-        </span>
-        Kart
-      </a>
-      <a href="avvik.html" class="aktiv">
-        <span class="ikon">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 4L2.5 20h19z"/>
-            <path d="M12 10v4M12 17v.01"/>
-          </svg>
-        </span>
-        Avvik
-      </a>
-      <a href="profil.html">
-        <span class="ikon">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="8" r="4"/>
-            <path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/>
-          </svg>
-        </span>
-        Profil
-      </a>
-    </nav>
-  </div>
+      let steg = "type";
+      let typeNokkel = "";
+      let prioritetNokkel = "ui39";
 
-  <script>
-    var steg = 'type';
-    var typeNavn = '';
-    var prioritetNavn = 'Normal';
+      // Viser riktig steg
+      function visSteg(navn) {
+        steg = navn;
 
-    function visSteg(navn) {
-      steg = navn;
-      document.getElementById('steg-type').hidden = navn !== 'type';
-      document.getElementById('steg-prioritet').hidden = navn !== 'prioritet';
-      document.getElementById('steg-send').hidden = navn !== 'send';
-      document.getElementById('tilbake').hidden = navn === 'type';
-      document.getElementById('send').hidden = navn !== 'send';
-      document.body.classList.toggle('med-tilbake', navn !== 'type');
-      document.body.classList.toggle('siste', navn === 'send');
+        document.getElementById("steg-type").hidden = navn !== "type";
 
-      var valgt = document.getElementById('valgt');
-      if (navn === 'type') valgt.textContent = '';
-      if (navn === 'prioritet') valgt.textContent = typeNavn;
-      if (navn === 'send') valgt.textContent = typeNavn + ' · ' + prioritetNavn;
-    }
+        document.getElementById("steg-prioritet").hidden = navn !== "prioritet";
 
-    document.querySelectorAll('#type-valg button').forEach(function (knapp) {
-      knapp.addEventListener('click', function () {
-        typeNavn = knapp.textContent;
-        visSteg('prioritet');
-      });
-    });
+        document.getElementById("steg-send").hidden = navn !== "send";
 
-    document.querySelectorAll('#prioritet-valg button').forEach(function (knapp) {
-      knapp.addEventListener('click', function () {
-        document.querySelectorAll('#prioritet-valg button').forEach(function (b) {
-          b.classList.remove('aktiv');
-        });
-        knapp.classList.add('aktiv');
-        prioritetNavn = knapp.textContent;
-        visSteg('send');
-      });
-    });
+        document.getElementById("tilbake").hidden = navn === "type";
 
-    document.getElementById('tilbake').addEventListener('click', function () {
-      visSteg(steg === 'send' ? 'prioritet' : 'type');
-    });
+        document.getElementById("send").hidden = navn !== "send";
 
-    document.getElementById('bilde-knapp').addEventListener('click', function () {
-      document.getElementById('bilder').click();
-    });
+        document.body.classList.toggle("med-tilbake", navn !== "type");
 
-    document.getElementById('bilder').addEventListener('change', function () {
-      var fil = this.files[0];
-      document.getElementById('bilde-knapp').textContent = fil ? fil.name : 'Legg til bilder';
-    });
+        document.body.classList.toggle("siste", navn === "send");
 
-    // ENDRET: «+ Mer» viser nå beskjedfeltet med mikrofon
-    document.querySelector('.notat-knapp').addEventListener('click', function () {
-      document.getElementById('notat-boks').hidden = false;
-      this.hidden = true;
-      document.getElementById('notat').focus();
-    });
+        const valgt = document.getElementById("valgt");
 
-    document.getElementById('send').addEventListener('click', function () {
-      var status = document.getElementById('status');
-      status.hidden = false;
-      status.classList.remove('feil');
-      status.textContent = 'Sendt: ' + typeNavn + ' · ' + prioritetNavn;
-    });
-
-    // ---------- NYTT: Tale til tekst ----------
-    var Tale = window.SpeechRecognition || window.webkitSpeechRecognition;
-    var mikKnapp = document.getElementById('mikrofon');
-    var mikTekst = document.getElementById('mikrofon-tekst');
-    var lytter = false;
-    var gjenkjenning = null;
-
-    if (!Tale) {
-      mikKnapp.disabled = true;
-      mikTekst.textContent = 'Tale støttes ikke i denne nettleseren.';
-    } else {
-      gjenkjenning = new Tale();
-      gjenkjenning.lang = 'nb-NO';
-      gjenkjenning.interimResults = false;
-      gjenkjenning.continuous = false;
-
-      gjenkjenning.addEventListener('result', function (e) {
-        var tekst = e.results[0][0].transcript;
-        var felt = document.getElementById('notat');
-        felt.value = felt.value ? felt.value + ' ' + tekst : tekst;
-      });
-
-      gjenkjenning.addEventListener('end', function () {
-        lytter = false;
-        mikKnapp.classList.remove('lytter');
-        mikTekst.textContent = '';
-      });
-
-      gjenkjenning.addEventListener('error', function () {
-        mikTekst.textContent = 'Fikk ikke tak i mikrofonen.';
-      });
-
-      mikKnapp.addEventListener('click', function () {
-        if (lytter) {
-          gjenkjenning.stop();
-          return;
+        if (navn === "type") {
+          valgt.textContent = "";
         }
-        lytter = true;
-        mikKnapp.classList.add('lytter');
-        mikTekst.textContent = 'Lytter … trykk igjen for å stoppe.';
-        gjenkjenning.start();
+
+        if (navn === "prioritet") {
+          valgt.textContent = appTekst(typeNokkel);
+        }
+
+        if (navn === "send") {
+          valgt.textContent =
+            appTekst(typeNokkel) + " · " + appTekst(prioritetNokkel);
+        }
+      }
+
+      // Velger avvikstype
+      document.querySelectorAll("#type-valg button").forEach(function (knapp) {
+        knapp.addEventListener("click", function () {
+          typeNokkel = knapp.dataset.tekst;
+
+          visSteg("prioritet");
+        });
       });
-    }
 
-    visSteg('type');
-  </script>
+      // Velger prioritet
+      document
+        .querySelectorAll("#prioritet-valg button")
+        .forEach(function (knapp) {
+          knapp.addEventListener("click", function () {
+            document
+              .querySelectorAll("#prioritet-valg button")
+              .forEach(function (b) {
+                b.classList.remove("aktiv");
+              });
 
-</body>
+            knapp.classList.add("aktiv");
+
+            prioritetNokkel = knapp.dataset.tekst;
+
+            visSteg("send");
+          });
+        });
+
+      // Tilbakeknapp
+      document.getElementById("tilbake").addEventListener("click", function () {
+        visSteg(steg === "send" ? "prioritet" : "type");
+      });
+
+      // =========================
+      // BILDEOPPLASTING
+      // =========================
+
+      const bildeKnapp = document.getElementById("bilde-knapp");
+      const bilder = document.getElementById("bilder");
+
+      // Åpner bildevelger
+      bildeKnapp.addEventListener("click", function () {
+        bilder.click();
+      });
+
+      // Viser navnet på valgt bilde
+      bilder.addEventListener("change", function () {
+        const fil = this.files[0];
+
+        if (fil) {
+          bildeKnapp.removeAttribute("data-tekst");
+
+          bildeKnapp.textContent = fil.name;
+        } else {
+          bildeKnapp.dataset.tekst = "ui41";
+
+          bildeKnapp.textContent = appTekst("ui41");
+        }
+      });
+
+      // =========================
+      // NOTATFELT
+      // =========================
+
+      document
+        .querySelector(".notat-knapp")
+        .addEventListener("click", function () {
+          document.getElementById("notat-boks").hidden = false;
+
+          this.hidden = true;
+
+          document.getElementById("notat").focus();
+        });
+
+      // =========================
+      // SEND INN AVVIK
+      // =========================
+
+      function visSendtMelding() {
+        const status = document.getElementById("status");
+
+        status.textContent =
+          appTekst("ui47") +
+          appTekst(typeNokkel) +
+          " · " +
+          appTekst(prioritetNokkel);
+      }
+
+      document.getElementById("send").addEventListener("click", function () {
+        const status = document.getElementById("status");
+
+        status.hidden = false;
+
+        status.classList.remove("feil");
+
+        visSendtMelding();
+      });
+
+      // =========================
+      // MIKROFON OG TALE TIL TEKST
+      // =========================
+
+      const Tale = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      const mikKnapp = document.getElementById("mikrofon");
+
+      const mikTekst = document.getElementById("mikrofon-tekst");
+
+      let lytter = false;
+
+      let gjenkjenning = null;
+
+      let mikrofonFeil = false;
+
+      // Sjekker om nettleseren støtter talegjenkjenning
+      if (!Tale) {
+        mikKnapp.disabled = true;
+
+        mikTekst.dataset.tekst = "ui48";
+
+        mikTekst.textContent = appTekst("ui48");
+      } else {
+        gjenkjenning = new Tale();
+
+        gjenkjenning.lang = appLocale();
+
+        gjenkjenning.interimResults = false;
+
+        gjenkjenning.continuous = false;
+
+        // Setter inn teksten fra mikrofonen
+        gjenkjenning.addEventListener("result", function (e) {
+          const tekst = e.results[0][0].transcript;
+
+          const felt = document.getElementById("notat");
+
+          felt.value = felt.value ? felt.value + " " + tekst : tekst;
+        });
+
+        // Stopper mikrofonen
+        gjenkjenning.addEventListener("end", function () {
+          lytter = false;
+
+          mikKnapp.classList.remove("lytter");
+
+          if (!mikrofonFeil) {
+            mikTekst.removeAttribute("data-tekst");
+
+            mikTekst.textContent = "";
+          }
+        });
+
+        // Viser feilmelding
+        gjenkjenning.addEventListener("error", function () {
+          mikrofonFeil = true;
+
+          lytter = false;
+
+          mikKnapp.classList.remove("lytter");
+
+          mikTekst.dataset.tekst = "ui49";
+
+          mikTekst.textContent = appTekst("ui49");
+        });
+
+        // Starter og stopper mikrofonen
+        mikKnapp.addEventListener("click", function () {
+          if (lytter) {
+            gjenkjenning.stop();
+
+            return;
+          }
+
+          mikrofonFeil = false;
+
+          // Bruker språket som er valgt i Profil
+          gjenkjenning.lang = appLocale();
+
+          lytter = true;
+
+          mikKnapp.classList.add("lytter");
+
+          mikTekst.dataset.tekst = "ui50";
+
+          mikTekst.textContent = appTekst("ui50");
+
+          try {
+            gjenkjenning.start();
+          } catch (feil) {
+            mikrofonFeil = true;
+
+            lytter = false;
+
+            mikKnapp.classList.remove("lytter");
+
+            mikTekst.dataset.tekst = "ui49";
+
+            mikTekst.textContent = appTekst("ui49");
+          }
+        });
+      }
+
+      // =========================
+      // GLOBALE INNSTILLINGER
+      // =========================
+
+      function oppdaterAvvik() {
+        lastAppInnstillinger();
+
+        visSteg(steg);
+
+        const status = document.getElementById("status");
+
+        if (!status.hidden) {
+          visSendtMelding();
+        }
+      }
+
+      // Oppdaterer ved navigasjon og språkbytte
+      window.addEventListener("pageshow", oppdaterAvvik);
+
+      window.addEventListener("storage", oppdaterAvvik);
+
+      // Starter på første steg
+      oppdaterAvvik();
+    </script>
+  </body>
 </html>
