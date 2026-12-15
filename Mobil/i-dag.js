@@ -1,155 +1,148 @@
+
 // =========================
-// DAGENS DATO OG HILSEN
+// DAGENS DATO
 // =========================
 
-function oppdaterDatoOgHilsen() {
-  // Henter dagens dato fra enheten
-  const dato = new Date();
+// Henter dagens dato fra enheten
+const dato = new Date();
 
-  // Formaterer datoen basert på valgt språk
-  const datoTekst = dato.toLocaleDateString(appLocale(), {
+// Formaterer datoen på norsk
+const datoTekst = dato.toLocaleDateString("nb-NO", {
     weekday: "long",
     day: "numeric",
-    month: "long",
-  });
+    month: "long"
+});
 
-  // Gjør første bokstav stor
-  const formatertDato = datoTekst.charAt(0).toUpperCase() + datoTekst.slice(1);
+// Gjør første bokstav i datoen stor
+const formatertDato = datoTekst.charAt(0).toUpperCase()
+    + datoTekst.slice(1);
 
-  // Viser dagens dato
-  document.getElementById("dagens-dato").textContent = formatertDato;
+// Viser dagens dato i HTML
+document.getElementById("dagens-dato").textContent = formatertDato;
 
-  // Henter klokkeslettet
-  const time = dato.getHours();
+// =========================
+// AUTOMATISK HILSEN
+// =========================
 
-  let hilsen;
+// Henter timen fra dagens dato
+const time = dato.getHours();
 
-  // Velger riktig hilsen basert på klokkeslett og språk
-  if (time >= 5 && time < 12) {
-    hilsen = appTekst("ui28");
-  } else if (time >= 12 && time < 18) {
-    hilsen = appTekst("ui29");
-  } else if (time >= 18 && time < 23) {
-    hilsen = appTekst("ui30");
-  } else {
-    hilsen = appTekst("ui31");
-  }
+// Variabel som skal inneholde hilsenen
+let hilsen;
 
-  // Viser hilsenen
-  document.getElementById("hilsen").textContent = hilsen + ", Ola!";
+// Velger hilsen basert på klokkeslettet
+if (time >= 5 && time < 12) {
+    hilsen = "God morgen";
+} else if (time >= 12 && time < 18) {
+    hilsen = "God dag";
+} else if (time >= 18 && time < 23) {
+    hilsen = "God kveld";
+} else {
+    hilsen = "God natt";
 }
 
-// Oppdaterer dato og hilsen når siden åpnes
-oppdaterDatoOgHilsen();
+fetch("/api/meg").then(function (svar) {
+    if (!svar.ok) return null;
+    return svar.json();
+}).then(function (data) {
+    const navn = data && data.bruker ? data.bruker.navn : "Ola";
+    document.getElementById("hilsen").textContent = hilsen + ", " + navn + "!";
+});
 
-// Oppdaterer ved navigasjon tilbake til siden
-window.addEventListener("pageshow", oppdaterDatoOgHilsen);
-
-// Oppdaterer ved endring av språk
-window.addEventListener("storage", oppdaterDatoOgHilsen);
-
-// =========================
-// FULLFØR OPPDRAG
-// =========================
-
-// Henter knappen for å fullføre oppdraget
-const ferdigKnapp = document.getElementById("fullfor-oppdrag");
-
-// Henter tallene fra statistikkortene
+const antallOppgaver = document.getElementById("antall-oppgaver");
 const antallFullfort = document.getElementById("antall-fullfort");
 const antallGjenstar = document.getElementById("antall-gjenstar");
-
-// Kjører når brukeren trykker på knappen
-ferdigKnapp.addEventListener("click", function () {
-  // Finner oppdragskortet
-  const oppdrag = ferdigKnapp.closest(".oppdrag-kort");
-
-  // Hindrer at oppdraget fullføres flere ganger
-  if (oppdrag.hidden) {
-    return;
-  }
-
-  // Skjuler det fullførte oppdraget
-  oppdrag.hidden = true;
-
-  // Øker antall fullførte oppgaver
-  antallFullfort.textContent = Number(antallFullfort.textContent) + 1;
-
-  // Reduserer antall gjenstående oppgaver
-  antallGjenstar.textContent = Math.max(
-    0,
-    Number(antallGjenstar.textContent) - 1,
-  );
-});
-
-// =========================
-// VEIBESKRIVELSE
-// =========================
-
-// Henter knappen for veibeskrivelse
-const veibeskrivelse = document.getElementById("veibeskrivelse");
-
-// Åpner Google Maps
-veibeskrivelse.addEventListener("click", function () {
-  // Adressen til oppdraget
-  const adresse = "Kirkegata 25, Oslo";
-
-  // Åpner veibeskrivelse i en ny fane
-  window.open(
-    "https://www.google.com/maps/dir/?api=1&destination=" +
-      encodeURIComponent(adresse),
-    "_blank",
-    "noopener,noreferrer",
-  );
-});
-
-// =========================
-// RING KUNDEN
-// =========================
-
-// Henter knappene og popup-vinduet
-const ringKunden = document.getElementById("ring-kunden");
+const oppdragListe = document.getElementById("oppdrag-liste");
 const ringPopup = document.getElementById("ring-popup");
 const bekreftRing = document.getElementById("bekreft-ring");
 const avbrytRing = document.getElementById("avbryt-ring");
+let valgtKunde = "";
 
-const ringTittel = document.getElementById("ring-tittel");
-const ringTekst = document.getElementById("ring-tekst");
+function tegnOppdrag(rader) {
+    const ferdige = rader.filter(function (rad) { return rad.status === "Ferdig"; });
+    antallOppgaver.textContent = String(rader.length);
+    antallFullfort.textContent = String(ferdige.length);
+    antallGjenstar.textContent = String(rader.length - ferdige.length);
+    oppdragListe.innerHTML = "";
 
-// Hjelpefunksjon for å oversette dynamiske tekster
-function settOversattTekst(element, nokkel) {
-  element.dataset.tekst = nokkel;
-  element.textContent = appTekst(nokkel);
+    rader.filter(function (rad) { return rad.status !== "Ferdig"; }).forEach(function (rad) {
+        const kort = document.createElement("article");
+        kort.className = "oppdrag-kort " + (rad.status === "Pågående" ? "pagaende" : "planlagt");
+        kort.innerHTML =
+            '<div class="kort-topp"><span class="tidspunkt"></span><span class="status"></span></div>' +
+            "<h3></h3>" +
+            '<p class="adresse"></p>' +
+            '<div class="oppdrag-knapper">' +
+            '<button type="button" class="handling-knapp kart-knapp">Veibeskrivelse</button>' +
+            '<button type="button" class="handling-knapp ring-knapp">Ring kunden</button>' +
+            "</div>" +
+            '<button type="button" class="ferdig-knapp">Markér oppdrag som ferdig</button>';
+        kort.querySelector(".tidspunkt").textContent = rad.tid;
+        kort.querySelector(".status").textContent = rad.status;
+        kort.querySelector("h3").textContent = rad.tittel;
+        kort.querySelector(".adresse").textContent = rad.adresse;
+        kort.dataset.id = String(rad.id);
+        kort.dataset.adresse = rad.adresse;
+        kort.dataset.kunde = rad.kunde;
+        oppdragListe.appendChild(kort);
+    });
 }
 
-// Åpner popup-vinduet
-ringKunden.addEventListener("click", function () {
-  // Tilbakestiller teksten på valgt språk
-  settOversattTekst(ringTittel, "ui12");
-  settOversattTekst(ringTekst, "ui22");
+function hentOppdrag() {
+    return fetch("/api/oppdrag").then(function (svar) {
+        if (svar.status === 401) {
+            location.href = "index.html";
+            return [];
+        }
+        return svar.json();
+    }).then(function (rader) {
+        tegnOppdrag(rader);
+    });
+}
 
-  bekreftRing.hidden = false;
+oppdragListe.addEventListener("click", function (event) {
+    const kort = event.target.closest(".oppdrag-kort");
+    if (!kort) return;
 
-  settOversattTekst(bekreftRing, "ui23");
-  settOversattTekst(avbrytRing, "ui24");
+    if (event.target.closest(".kart-knapp")) {
+        window.open(
+            "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(kort.dataset.adresse),
+            "_blank"
+        );
+        return;
+    }
 
-  ringPopup.showModal();
+    if (event.target.closest(".ring-knapp")) {
+        valgtKunde = kort.dataset.kunde;
+        document.getElementById("ring-tittel").textContent = "Ring kunden";
+        document.getElementById("ring-tekst").textContent = "Vil du ringe " + valgtKunde + "?";
+        bekreftRing.hidden = false;
+        avbrytRing.textContent = "Avbryt";
+        ringPopup.showModal();
+        return;
+    }
+
+    if (event.target.closest(".ferdig-knapp")) {
+        fetch("/api/oppdrag/" + kort.dataset.id + "/ferdig", { method: "POST" }).then(function () {
+            hentOppdrag();
+        });
+    }
 });
 
-// Simulerer en oppringing
 bekreftRing.addEventListener("click", function () {
-  settOversattTekst(ringTittel, "ui25");
-  settOversattTekst(ringTekst, "ui26");
-
-  bekreftRing.hidden = true;
-
-  settOversattTekst(avbrytRing, "ui27");
+    document.getElementById("ring-tittel").textContent = "Ringer " + valgtKunde + "...";
+    document.getElementById("ring-tekst").textContent = "Simulert oppringing";
+    bekreftRing.hidden = true;
+    avbrytRing.textContent = "Avslutt";
 });
 
-// Lukker popup-vinduet
 avbrytRing.addEventListener("click", function () {
-  ringPopup.close();
+    ringPopup.close();
 });
+
+hentOppdrag();
+
+
 
 // =========================
 // VARSLER
@@ -163,15 +156,16 @@ const varselPrikk = document.querySelector(".varsel-prikk");
 
 // Åpner popupen når brukeren trykker på bjella
 varsler.addEventListener("click", function () {
-  varselPopup.showModal();
+    varselPopup.showModal();
 });
 
-// Lukker popupen
+// Lukker popupen når brukeren trykker på Lukk
 lukkVarsler.addEventListener("click", function () {
-  varselPopup.close();
+    varselPopup.close();
 });
 
 // Fjerner den røde prikken når popupen lukkes
 varselPopup.addEventListener("close", function () {
-  varselPrikk.hidden = true;
+    varselPrikk.hidden = true;
 });
+
