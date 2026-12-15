@@ -145,6 +145,20 @@ body {
     font-weight: 700;
 }
 
+.oppdrag-handlinger {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.book-ny-jobb {
+    color: #087D83;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
 /* Design for Vis kart-knappen */
 .vis-kart {
     display: flex;
@@ -318,7 +332,7 @@ text-decoration: none;
     border-top: 1px solid #e5e7eb;
 }
 
-/* Fordeler de fire menypunktene jevnt */
+/* Fordeler menypunktene jevnt */
 .meny {
     display: flex;
     justify-content: space-around;
@@ -333,13 +347,13 @@ text-decoration: none;
     gap: 4px;
     text-decoration: none;
     color: #6b7280;
-    font-size: 13px;
+    font-size: 12px;
 }
 
 /* Området rundt hvert ikon */
 .meny .ikon {
     display: flex;
-    padding: 6px 20px;
+    padding: 6px 8px;
     border-radius: 16px;
 }
 
