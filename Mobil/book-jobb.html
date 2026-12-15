@@ -1,654 +1,393 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="no">
-  <head>
-    <meta charset="utf-8" />
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book ny jobb</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="book-jobb.css">
+</head>
+<body class="book-side">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <header class="book-topp">
+    <button type="button" class="tilbake" aria-label="Tilbake" onclick="gaTilbake()">←</button>
+    <h1>Book ny jobb</h1>
+  </header>
 
-    <title data-tekst="ui55">Book ny jobb</title>
+  <main class="book-innhold">
 
-    <!-- Eksisterende design -->
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="book-jobb.css" />
-
-    <!-- Globale innstillinger -->
-    <link rel="stylesheet" href="settings.css" />
-    <script src="settings.js"></script>
-  </head>
-
-  <body class="book-side">
-    <header class="book-topp">
-      <button
-        class="tilbake"
-        type="button"
-        onclick="gaTilbake()"
-        aria-label="Tilbake"
-        data-aria="ui43"
-      >
-        ←
+    <section>
+      <p class="liten-tittel">Kunde</p>
+      <button type="button" class="kunde-kort" onclick="apneKunder()">
+        <svg class="kunde-ikon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/>
+        </svg>
+        <span class="kunde-tekst">
+          <span id="kunde-navn" class="kunde-navn">Bygg A</span>
+          <span id="kunde-adresse" class="kunde-adresse">Storgata 12</span>
+        </span>
+        <svg class="pil-ned" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
       </button>
+    </section>
 
-      <h1 data-tekst="ui55">Book ny jobb</h1>
-    </header>
-
-    <main class="book-innhold">
-      <!-- Velg kunde -->
-      <section>
-        <p class="liten-tittel" data-tekst="ui56">Kunde</p>
-
-        <button class="kunde-kort" type="button" onclick="apneKunder()">
-          <svg class="kunde-ikon" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="8" r="4"></circle>
-
-            <path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"></path>
-          </svg>
-
-          <span class="kunde-tekst">
-            <span class="kunde-navn" id="kunde-navn"> Bygg A </span>
-
-            <span class="kunde-adresse" id="kunde-adresse"> Storgata 12 </span>
-          </span>
-
-          <svg class="pil-ned" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 9l6 6 6-6"></path>
-          </svg>
-        </button>
-      </section>
-
-      <!-- Velg oppdragstype -->
-      <section>
-        <p class="liten-tittel" data-tekst="ui57">Hva skal gjøres?</p>
-
-        <div class="valg">
-          <button type="button" data-tekst="ui58">Oppfølging</button>
-
-          <button type="button" data-tekst="ui59">Befaring</button>
-
-          <button type="button" data-tekst="ui60">Reparasjon</button>
-
-          <button type="button" data-tekst="ui61">Annet</button>
-        </div>
-      </section>
-
-      <!-- Velg dato -->
-      <section>
-        <p class="liten-tittel" data-tekst="ui62">Dato</p>
-
-        <input
-          class="velger"
-          id="dato"
-          type="date"
-          aria-label="Dato"
-          data-aria="ui62"
-        />
-      </section>
-
-      <!-- Klokkeslett og varighet -->
-      <section class="to-kolonner">
-        <div>
-          <p class="liten-tittel" data-tekst="ui63">Klokkeslett</p>
-
-          <input
-            class="velger"
-            id="tid"
-            type="time"
-            step="900"
-            aria-label="Klokkeslett"
-            data-aria="ui63"
-          />
-        </div>
-
-        <div>
-          <p class="liten-tittel" data-tekst="ui64">Hvor lenge?</p>
-
-          <select
-            class="velger"
-            id="lengde"
-            aria-label="Hvor lenge"
-            data-aria="ui64"
-          >
-            <option value="" data-tekst="ui65">Velg</option>
-
-            <option value="30 min" data-tekst="ui66">30 min</option>
-
-            <option value="1 time" data-tekst="ui67">1 time</option>
-
-            <option value="2 timer" data-tekst="ui68">2 timer</option>
-
-            <option value="3 timer" data-tekst="ui69">3 timer</option>
-
-            <option value="Hel dag" data-tekst="ui70">Hel dag</option>
-          </select>
-        </div>
-      </section>
-
-      <!-- Notat -->
-      <button
-        class="notat-knapp"
-        type="button"
-        onclick="visNotat()"
-        data-tekst="ui71"
-      >
-        + Legg til notat
-      </button>
-
-      <textarea
-        class="notat"
-        id="notat"
-        placeholder="Skriv en kort beskjed …"
-        data-placeholder="ui79"
-        hidden
-      ></textarea>
-
-      <!-- Oppsummering -->
-      <p class="oppsummering" id="oppsummering">
-        Velg hva, dato og klokkeslett.
-      </p>
-
-      <!-- Bekreftelse -->
-      <p class="bekreftelse" id="bekreftelse" data-tekst="ui73" hidden>
-        ✓ Jobben er booket!
-      </p>
-    </main>
-
-    <div class="bunn">
-      <!-- Bookingknapper -->
-      <div class="book-knapper">
-        <button
-          class="knapp-avbryt"
-          type="button"
-          onclick="gaTilbake()"
-          data-tekst="ui24"
-        >
-          Avbryt
-        </button>
-
-        <button
-          class="knapp-book"
-          type="button"
-          onclick="bookJobb()"
-          data-tekst="ui74"
-        >
-          ✓ Book jobb
-        </button>
+    <section>
+      <p class="liten-tittel">Hva skal gjøres?</p>
+      <div class="valg">
+        <button type="button">Oppfølging</button>
+        <button type="button">Befaring</button>
+        <button type="button">Reparasjon</button>
+        <button type="button">Annet</button>
       </div>
+    </section>
 
-      <!-- Navigasjonsmeny -->
-      <nav class="meny">
-        <!-- I dag -->
-        <a href="i-dag.html" class="aktiv">
-          <span class="ikon">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="4" y="5" width="16" height="16" rx="2"></rect>
+    <section>
+      <p class="liten-tittel">Dato</p>
+      <input type="date" id="dato" class="velger" aria-label="Velg dato">
+    </section>
 
-              <path d="M16 3v4M8 3v4M4 11h16M8 15h2v2H8z"></path>
-            </svg>
-          </span>
+    <section class="to-kolonner">
+      <div>
+        <p class="liten-tittel">Klokkeslett</p>
+        <input type="time" id="tid" class="velger" step="900" aria-label="Velg klokkeslett">
+      </div>
+      <div>
+        <p class="liten-tittel">Hvor lenge?</p>
+        <select id="lengde" class="velger" aria-label="Hvor lenge">
+          <option value="">Velg</option>
+          <option>30 min</option>
+          <option>1 time</option>
+          <option>2 timer</option>
+          <option>3 timer</option>
+          <option>Hel dag</option>
+        </select>
+      </div>
+    </section>
 
-          <span data-tekst="ui0">I dag</span>
-        </a>
+    <button type="button" class="notat-knapp" onclick="visNotat()">+ Legg til notat</button>
+    <textarea id="notat" class="notat" placeholder="Skriv en kort beskjed …" hidden></textarea>
 
-        <!-- Kart -->
-        <a href="kart-i-felt/index.html">
-          <span class="ikon">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"></path>
+    <p id="oppsummering" class="oppsummering">Velg hva, dato og klokkeslett.</p>
+    <p id="bekreftelse" class="bekreftelse" hidden>✓ Jobben er booket!</p>
 
-              <path d="M9 4v13M15 7v13"></path>
-            </svg>
-          </span>
+  </main>
 
-          <span data-tekst="ui1">Kart</span>
-        </a>
-
-        <!-- Avvik -->
-        <a href="avvik.html">
-          <span class="ikon">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 4L2.5 20h19z"></path>
-
-              <path d="M12 10v4M12 17v.01"></path>
-            </svg>
-          </span>
-
-          <span data-tekst="ui2">Avvik</span>
-        </a>
-
-        <!-- Profil -->
-        <a href="profil.html">
-          <span class="ikon">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="8" r="4"></circle>
-
-              <path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"></path>
-            </svg>
-          </span>
-
-          <span data-tekst="ui3">Profil</span>
-        </a>
-      </nav>
+  <div class="bunn">
+    <div class="book-knapper">
+      <button type="button" class="knapp-avbryt" onclick="gaTilbake()">Avbryt</button>
+      <button type="button" class="knapp-book" onclick="bookJobb()">✓ Book jobb</button>
     </div>
 
-    <!-- Kundevelger -->
-    <div
-      class="ark-bakgrunn"
-      id="kunde-ark"
-      onclick="if (event.target === this) lukkKunder();"
-      hidden
-    >
-      <div class="ark">
-        <div class="ark-handtak"></div>
+    <nav class="meny">
+      <a href="i-dag.html" class="aktiv">
+        <span class="ikon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="5" width="16" height="16" rx="2"/>
+            <path d="M16 3v4M8 3v4M4 11h16M8 15h2v2H8z"/>
+          </svg>
+        </span>
+        I dag
+      </a>
+      <a href="kart.html">
+        <span class="ikon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/>
+            <path d="M9 4v13M15 7v13"/>
+          </svg>
+        </span>
+        Kart
+      </a>
+      <a href="avvik.html">
+        <span class="ikon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4L2.5 20h19z"/>
+            <path d="M12 10v4M12 17v.01"/>
+          </svg>
+        </span>
+        Avvik
+      </a>
+      <a href="inboks.html">
+        <span class="ikon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <path d="M3 7l9 6 9-6"/>
+          </svg>
+        </span>
+        Innboks
+      </a>
+      <a href="profil.html">
+        <span class="ikon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/>
+          </svg>
+        </span>
+        Profil
+      </a>
+    </nav>
+  </div>
 
-        <div class="ark-topp">
-          <h2 data-tekst="ui75">Velg kunde</h2>
-
-          <button
-            class="ark-lukk"
-            type="button"
-            onclick="lukkKunder()"
-            data-tekst="ui21"
-          >
-            Lukk
-          </button>
-        </div>
-
-        <!-- Søk etter kunde -->
-        <input
-          class="velger"
-          id="kunde-sok"
-          type="search"
-          placeholder="Søk etter kunde eller adresse"
-          data-placeholder="ui80"
-        />
-
-        <ul class="kunde-liste" id="kunde-liste"></ul>
-
-        <!-- Registrer ny kunde -->
-        <div class="ny-kunde-skjema" id="ny-kunde-skjema" hidden>
-          <input
-            class="velger"
-            id="ny-navn"
-            type="text"
-            placeholder="Navn på kunde"
-            data-placeholder="ui81"
-          />
-
-          <input
-            class="velger"
-            id="ny-adresse"
-            type="text"
-            placeholder="Adresse"
-            data-placeholder="ui82"
-          />
-
-          <p class="ny-feil" id="ny-feil" data-tekst="ui76" hidden>
-            Skriv inn navn på kunden.
-          </p>
-
-          <button
-            class="knapp-book"
-            type="button"
-            onclick="lagreNyKunde()"
-            data-tekst="ui77"
-          >
-            Lagre kunde
-          </button>
-        </div>
-
-        <button
-          class="knapp-ny-kunde"
-          id="ny-kunde-knapp"
-          type="button"
-          onclick="visNyKunde()"
-          data-tekst="ui78"
-        >
-          + Ny kunde
-        </button>
+  <!-- Kundevelger som glir opp nederfra -->
+  <div id="kunde-ark" class="ark-bakgrunn" hidden onclick="if (event.target === this) lukkKunder()">
+    <div class="ark">
+      <div class="ark-handtak"></div>
+      <div class="ark-topp">
+        <h2>Velg kunde</h2>
+        <button type="button" class="ark-lukk" onclick="lukkKunder()">Lukk</button>
       </div>
+
+      <input type="search" id="kunde-sok" class="velger" placeholder="Søk etter kunde eller adresse">
+
+      <ul id="kunde-liste" class="kunde-liste"></ul>
+
+      <div id="ny-kunde-skjema" class="ny-kunde-skjema" hidden>
+        <input type="text" id="ny-navn" class="velger" placeholder="Navn på kunde">
+        <input type="text" id="ny-adresse" class="velger" placeholder="Adresse">
+        <p id="ny-feil" class="ny-feil" hidden>Skriv inn navn på kunden.</p>
+        <button type="button" class="knapp-book" onclick="lagreNyKunde()">Lagre kunde</button>
+      </div>
+
+      <button type="button" id="ny-kunde-knapp" class="knapp-ny-kunde" onclick="visNyKunde()">+ Ny kunde</button>
     </div>
+  </div>
 
-    <script>
-      // =========================
-      // BOOKING
-      // =========================
+  <script src="innlogging.js"></script>
+  <script>
+    let hva = '';
+    let valgtKunde = null;
+    let kunder = [];
+    let sender = false;
 
-      let hva = "";
+    const datoFelt = document.getElementById('dato');
+    const tidFelt = document.getElementById('tid');
+    const lengdeFelt = document.getElementById('lengde');
+    const kundeArk = document.getElementById('kunde-ark');
+    const kundeSok = document.getElementById('kunde-sok');
+    const kundeListe = document.getElementById('kunde-liste');
+    const oppsummering = document.getElementById('oppsummering');
+    const bekreftelse = document.getElementById('bekreftelse');
 
-      const datoFelt = document.getElementById("dato");
-      const tidFelt = document.getElementById("tid");
-      const lengdeFelt = document.getElementById("lengde");
+    function visFeil(tekst) {
+      oppsummering.textContent = tekst;
+      oppsummering.classList.add('feil');
+      bekreftelse.hidden = true;
+    }
 
-      // =========================
-      // KUNDER
-      // =========================
-
-      const kunder = [
-        {
-          navn: "Bygg A",
-          adresse: "Storgata 12",
-        },
-
-        {
-          navn: "Ole Pedersen",
-          adresse: "Kirkegata 25",
-        },
-
-        {
-          navn: "Ole Brumm",
-          adresse: "Karl Johans gate 15",
-        },
-
-        {
-          navn: "Trondheim eiendom",
-          adresse: "Ila skole",
-        },
-
-        {
-          navn: "Elgeseter borettslag",
-          adresse: "Elgeseter gate 10",
-        },
-      ];
-
-      const kundeArk = document.getElementById("kunde-ark");
-      const kundeSok = document.getElementById("kunde-sok");
-      const kundeListe = document.getElementById("kunde-liste");
-
-      // Viser og filtrerer kunder
-      function visKunder(sok) {
-        kundeListe.innerHTML = "";
-
-        const ord = sok.toLowerCase();
-
-        const treff = kunder.filter(
-          (k) =>
-            k.navn.toLowerCase().includes(ord) ||
-            k.adresse.toLowerCase().includes(ord),
-        );
-
-        // Ingen kunder funnet
-        if (treff.length === 0) {
-          const li = document.createElement("li");
-
-          li.className = "ingen-treff";
-
-          li.dataset.tekst = "ui83";
-
-          li.textContent = appTekst("ui83");
-
-          kundeListe.appendChild(li);
-
-          return;
-        }
-
-        // Lager en knapp for hver kunde
-        treff.forEach(function (k) {
-          const li = document.createElement("li");
-
-          const knapp = document.createElement("button");
-
-          knapp.type = "button";
-
-          knapp.className = "kunde-valg";
-
-          const navn = document.createElement("span");
-
-          navn.className = "kunde-navn";
-
-          navn.textContent = k.navn;
-
-          const adresse = document.createElement("span");
-
-          adresse.className = "kunde-adresse";
-
-          adresse.textContent = k.adresse;
-
-          knapp.append(navn, adresse);
-
-          knapp.addEventListener("click", () => velgKunde(k));
-
-          li.appendChild(knapp);
-
-          kundeListe.appendChild(li);
-        });
-      }
-
-      // Åpner kundevelgeren
-      function apneKunder() {
-        kundeSok.value = "";
-
-        visKunder("");
-
-        kundeArk.hidden = false;
-      }
-
-      // Lukker kundevelgeren
-      function lukkKunder() {
-        kundeArk.hidden = true;
-
-        document.getElementById("ny-kunde-skjema").hidden = true;
-
-        document.getElementById("ny-kunde-knapp").hidden = false;
-      }
-
-      // Velger kunde
-      function velgKunde(k) {
-        document.getElementById("kunde-navn").textContent = k.navn;
-
-        document.getElementById("kunde-adresse").textContent = k.adresse;
-
-        lukkKunder();
-      }
-
-      // Viser skjema for ny kunde
-      function visNyKunde() {
-        document.getElementById("ny-kunde-skjema").hidden = false;
-
-        document.getElementById("ny-kunde-knapp").hidden = true;
-
-        document.getElementById("ny-navn").focus();
-      }
-
-      // Lagrer ny kunde
-      function lagreNyKunde() {
-        const navn = document.getElementById("ny-navn").value.trim();
-
-        const adresse = document.getElementById("ny-adresse").value.trim();
-
-        const feil = document.getElementById("ny-feil");
-
-        if (navn === "") {
-          feil.hidden = false;
-
-          return;
-        }
-
-        feil.hidden = true;
-
-        const ingenAdresse = {
-          no: "Ingen adresse",
-          en: "No address",
-          pl: "Brak adresu",
-          es: "Sin dirección",
-        };
-
-        const ny = {
-          navn: navn,
-
-          adresse: adresse || ingenAdresse[hentAppSprak()],
-        };
-
-        kunder.unshift(ny);
-
-        document.getElementById("ny-navn").value = "";
-
-        document.getElementById("ny-adresse").value = "";
-
-        velgKunde(ny);
-      }
-
-      // Søker etter kunder
-      kundeSok.addEventListener("input", function () {
-        visKunder(kundeSok.value);
+    function visKunder(sok) {
+      kundeListe.innerHTML = '';
+      const ord = (sok || '').toLowerCase();
+      const treff = kunder.filter(function (k) {
+        return (k.navn || '').toLowerCase().includes(ord)
+          || (k.adresse || '').toLowerCase().includes(ord);
       });
 
-      // =========================
-      // DATO OG KLOKKESLETT
-      // =========================
+      if (treff.length === 0) {
+        const li = document.createElement('li');
+        li.className = 'ingen-treff';
+        li.textContent = 'Ingen kunder funnet. Legg til en ny kunde under.';
+        kundeListe.appendChild(li);
+        return;
+      }
 
-      // Hindrer valg av tidligere datoer
-      const idagDato = new Date();
+      treff.forEach(function (k) {
+        const li = document.createElement('li');
+        const knapp = document.createElement('button');
+        knapp.type = 'button';
+        knapp.className = 'kunde-valg';
 
-      const aar = idagDato.getFullYear();
+        const navn = document.createElement('span');
+        navn.className = 'kunde-navn';
+        navn.textContent = k.navn;
 
-      const maaned = String(idagDato.getMonth() + 1).padStart(2, "0");
+        const adresse = document.createElement('span');
+        adresse.className = 'kunde-adresse';
+        adresse.textContent = k.adresse || '';
 
-      const dag = String(idagDato.getDate()).padStart(2, "0");
-
-      datoFelt.min = `${aar}-${maaned}-${dag}`;
-
-      // Setter klokkeslett til neste kvarter
-      const naa = new Date();
-
-      naa.setMinutes(Math.ceil(naa.getMinutes() / 15) * 15, 0, 0);
-
-      tidFelt.value = naa.toTimeString().slice(0, 5);
-
-      // =========================
-      // VELG OPPDRAGSTYPE
-      // =========================
-
-      document.querySelectorAll(".valg button").forEach(function (knapp) {
-        knapp.addEventListener("click", function () {
-          document.querySelectorAll(".valg button").forEach(function (b) {
-            b.classList.remove("aktiv");
-          });
-
-          knapp.classList.add("aktiv");
-
-          // Lagrer oversettelsesnøkkelen
-          hva = knapp.dataset.tekst;
-
-          oppdaterOppsummering();
-        });
+        knapp.append(navn, adresse);
+        knapp.addEventListener('click', function () { velgKunde(k); });
+        li.appendChild(knapp);
+        kundeListe.appendChild(li);
       });
+    }
 
-      datoFelt.addEventListener("change", oppdaterOppsummering);
+    function apneKunder() {
+      kundeSok.value = '';
+      visKunder('');
+      kundeArk.hidden = false;
+    }
 
-      tidFelt.addEventListener("change", oppdaterOppsummering);
+    function lukkKunder() {
+      kundeArk.hidden = true;
+      document.getElementById('ny-kunde-skjema').hidden = true;
+      document.getElementById('ny-kunde-knapp').hidden = false;
+    }
 
-      lengdeFelt.addEventListener("change", oppdaterOppsummering);
+    function velgKunde(k) {
+      valgtKunde = k;
+      document.getElementById('kunde-navn').textContent = k.navn;
+      document.getElementById('kunde-adresse').textContent = k.adresse || '';
+      lukkKunder();
+    }
 
-      // Formaterer dato på valgt språk
-      function finDato(verdi) {
-        if (!verdi) {
-          return "";
-        }
+    function visNyKunde() {
+      document.getElementById('ny-kunde-skjema').hidden = false;
+      document.getElementById('ny-kunde-knapp').hidden = true;
+      document.getElementById('ny-navn').focus();
+    }
 
-        const d = new Date(verdi + "T00:00");
+    async function hentKunder() {
+      const svar = await fetch('/api/kunder');
+      if (svar.status === 401) {
+        location.href = 'index.html';
+        return;
+      }
+      if (!svar.ok) throw new Error('kunder');
+      kunder = await svar.json();
+      const byggA = kunder.find(function (k) { return k.navn === 'Bygg A'; });
+      velgKunde(byggA || kunder[0] || { id: null, navn: 'Velg kunde', adresse: '' });
+    }
 
-        return d.toLocaleDateString(appLocale(), {
-          weekday: "long",
-          day: "numeric",
-          month: "long",
-        });
+    async function lagreNyKunde() {
+      const navn = document.getElementById('ny-navn').value.trim();
+      const adresse = document.getElementById('ny-adresse').value.trim();
+      const feil = document.getElementById('ny-feil');
+
+      if (navn === '') {
+        feil.hidden = false;
+        return;
       }
 
-      // =========================
-      // OPPSUMMERING
-      // =========================
-
-      function oppdaterOppsummering() {
-        const valgtLengde = lengdeFelt.options[lengdeFelt.selectedIndex];
-
-        const varighet = lengdeFelt.value
-          ? appTekst(valgtLengde.dataset.tekst)
-          : "";
-
-        const tekst = [
-          hva ? appTekst(hva) : "",
-
-          finDato(datoFelt.value),
-
-          tidFelt.value,
-
-          varighet,
-        ]
-          .filter(Boolean)
-          .join(" · ");
-
-        const o = document.getElementById("oppsummering");
-
-        o.textContent = tekst || appTekst("ui72");
-
-        o.classList.remove("feil");
+      feil.hidden = true;
+      const svar = await fetch('/api/kunder', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ navn: navn, adresse: adresse })
+      });
+      if (svar.status === 401) {
+        location.href = 'index.html';
+        return;
+      }
+      if (!svar.ok) {
+        const data = await svar.json().catch(function () { return {}; });
+        feil.textContent = data.feil || 'Kunne ikke lagre kunden.';
+        feil.hidden = false;
+        return;
       }
 
-      // =========================
-      // NOTAT
-      // =========================
+      const ny = await svar.json();
+      kunder.unshift(ny);
+      document.getElementById('ny-navn').value = '';
+      document.getElementById('ny-adresse').value = '';
+      velgKunde(ny);
+    }
 
-      function visNotat() {
-        document.getElementById("notat").hidden = false;
+    kundeSok.addEventListener('input', function () { visKunder(kundeSok.value); });
 
-        document.querySelector(".notat-knapp").hidden = true;
-      }
+    // Oslo-dato (ikke UTC), så min-dato matcher serveren.
+    const osloDato = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Europe/Oslo',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).format(new Date());
+    datoFelt.min = osloDato;
+    datoFelt.value = osloDato;
 
-      // =========================
-      // BOOK JOBB
-      // =========================
+    const naa = new Date();
+    naa.setMinutes(Math.ceil(naa.getMinutes() / 15) * 15, 0, 0);
+    tidFelt.value = naa.toTimeString().slice(0, 5);
 
-      function bookJobb() {
-        if (
-          !hva ||
-          !datoFelt.value ||
-          !tidFelt.value ||
-          !datoFelt.checkValidity() ||
-          !tidFelt.checkValidity()
-        ) {
-          const o = document.getElementById("oppsummering");
-
-          o.textContent = appTekst("ui84");
-
-          o.classList.add("feil");
-
-          return;
-        }
-
-        document.getElementById("bekreftelse").hidden = false;
-
-        // Går tilbake etter bekreftelsen
-        setTimeout(gaTilbake, 1200);
-      }
-
-      // Tilbake til forrige side
-      function gaTilbake() {
-        if (document.referrer !== "") {
-          history.back();
-        } else {
-          location.href = "i-dag.html";
-        }
-      }
-
-      // =========================
-      // GLOBALE INNSTILLINGER
-      // =========================
-
-      function oppdaterBooking() {
-        lastAppInnstillinger();
-
+    document.querySelectorAll('.valg button').forEach(function (knapp) {
+      knapp.addEventListener('click', function () {
+        document.querySelectorAll('.valg button').forEach(function (b) { b.classList.remove('aktiv'); });
+        knapp.classList.add('aktiv');
+        hva = knapp.textContent;
         oppdaterOppsummering();
+      });
+    });
 
-        if (!kundeArk.hidden) {
-          visKunder(kundeSok.value);
-        }
+    datoFelt.addEventListener('change', oppdaterOppsummering);
+    tidFelt.addEventListener('change', oppdaterOppsummering);
+    lengdeFelt.addEventListener('change', oppdaterOppsummering);
+
+    function finDato(verdi) {
+      if (!verdi) return '';
+      const d = new Date(verdi + 'T00:00');
+      return d.toLocaleDateString('no-NO', { weekday: 'long', day: 'numeric', month: 'long' });
+    }
+
+    function oppdaterOppsummering() {
+      const tekst = [hva, finDato(datoFelt.value), tidFelt.value, lengdeFelt.value]
+        .filter(Boolean)
+        .join(' · ');
+      oppsummering.textContent = tekst || 'Velg hva, dato og klokkeslett.';
+      oppsummering.classList.remove('feil');
+    }
+
+    function visNotat() {
+      document.getElementById('notat').hidden = false;
+      document.querySelector('.notat-knapp').hidden = true;
+    }
+
+    async function bookJobb() {
+      if (sender) return;
+      const helDag = lengdeFelt.value === 'Hel dag';
+      if (!valgtKunde || !valgtKunde.id) {
+        visFeil('Velg en kunde først.');
+        return;
+      }
+      if (!hva || !datoFelt.value || !lengdeFelt.value || (!helDag && !tidFelt.value)) {
+        visFeil('Du må velge hva, dato, klokkeslett og varighet.');
+        return;
       }
 
-      window.addEventListener("pageshow", oppdaterBooking);
+      sender = true;
+      oppsummering.classList.remove('feil');
+      oppsummering.textContent = 'Booker …';
 
-      window.addEventListener("storage", oppdaterBooking);
+      const body = {
+        kunde_id: valgtKunde.id,
+        type: hva,
+        dato: datoFelt.value,
+        varighet: lengdeFelt.value,
+        notat: document.getElementById('notat').value.trim()
+      };
+      if (!helDag) body.tid = tidFelt.value;
 
-      // Starter siden
-      oppdaterBooking();
-    </script>
-  </body>
+      try {
+        const svar = await fetch('/api/oppdrag', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        if (svar.status === 401) {
+          location.href = 'index.html';
+          return;
+        }
+        const data = await svar.json().catch(function () { return {}; });
+        if (!svar.ok) {
+          visFeil(data.feil || 'Kunne ikke booke jobben.');
+          sender = false;
+          return;
+        }
+        bekreftelse.hidden = false;
+        oppsummering.textContent = data.tittel + ' · ' + data.dato + ' · ' + data.tid;
+        setTimeout(function () { location.href = 'i-dag.html'; }, 900);
+      } catch (error) {
+        visFeil('Kunne ikke booke jobben. Prøv igjen.');
+        sender = false;
+      }
+    }
+
+    function gaTilbake() {
+      location.href = 'i-dag.html';
+    }
+
+    hentKunder().catch(function () {
+      visFeil('Kunne ikke hente kunder. Sjekk at serveren kjører.');
+    });
+  </script>
+</body>
 </html>
